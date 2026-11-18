@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El rectángulo del logo mantiene la proporción 2,5:1 dentro del icono cuadrado. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="20%"
+    android:insetRight="20%"
+    android:insetTop="38%"
+    android:insetBottom="38%">
+    <bitmap
+        android:src="@drawable/logo"
+        android:gravity="fill"
+        android:filter="true" />
+</inset>

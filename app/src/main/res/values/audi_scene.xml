@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audi_open_hood">Abrir capó</string>
+    <string name="audi_close_hood">Cerrar capó</string>
+    <string name="audi_error">No se pudo cargar la escena 3D.</string>
+    <string name="audi_model_description">Modelo tridimensional del Audi A4</string>
+</resources>
+
