@@ -27,6 +27,7 @@ class TallerViewModel(application: Application) : AndroidViewModel(application) 
     private val _admin = MutableStateFlow(false)
     val admin = _admin.asStateFlow()
 
+
     init {
         // La portada se puede visitar sin conexión; los formularios muestran sus propios errores.
         viewModelScope.launch {
