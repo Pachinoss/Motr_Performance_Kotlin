@@ -18,6 +18,7 @@ import org.json.JSONObject
 
 data class RequestState(val loading: Boolean = false, val error: String? = null)
 
+
 class TallerViewModel(application: Application) : AndroidViewModel(application) {
     val repository: TallerRepository = HttpTallerRepository(application)
     private val _request = MutableStateFlow(RequestState())
