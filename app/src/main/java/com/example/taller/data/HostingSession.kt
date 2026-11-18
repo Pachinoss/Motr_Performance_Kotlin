@@ -85,7 +85,7 @@ class HostingSession(context: Context) : CookieJar {
         // Cada navegación dispone de su propio plazo, después de obtener el bloqueo.
         verificationMutex.withLock {
             try {
-                withTimeout(20_000L) {
+                withTimeout(30_000L) {
                     withContext(Dispatchers.Main.immediate) { verifyInWebView(endpoint) }
                     withContext(Dispatchers.IO) { withCookies { it.flush() } }
                 }
@@ -129,11 +129,11 @@ class HostingSession(context: Context) : CookieJar {
         throw webViewUnavailable(failure)
     }
 
-    private fun hasServerCookies(url: String): Boolean = withCookies { cookieManager ->
-        val names = cookieManager.getCookie(url).orEmpty().split(';').map { it.substringBefore('=').trim() }
-        val hostingCookie = "__test" in names
-        val phpSession = names.any { it.contains("SESSID", ignoreCase = true) || it.contains("SESSION", ignoreCase = true) }
-        hostingCookie && phpSession
+    private fun hasHostingCookie(url: String): Boolean = withCookies { cookieManager ->
+        // PHP entrega su sesión a la petición nativa; aquí solo esperamos la verificación del hosting.
+        cookieManager.getCookie(url).orEmpty().split(';').any {
+            it.substringBefore('=').trim() == "__test" && it.substringAfter('=').trim().isNotEmpty()
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -220,7 +220,7 @@ class HostingSession(context: Context) : CookieJar {
                         ) { challengePage ->
                             if (finished || currentNavigation != navigation || view.url != url) return@evaluateJavascript
                             try {
-                                if (challengePage == "false" && hasServerCookies(url)) finish()
+                                if (challengePage == "false" && hasHostingCookie(url)) finish()
                             } catch (failure: IOException) {
                                 finish(failure)
                             }
