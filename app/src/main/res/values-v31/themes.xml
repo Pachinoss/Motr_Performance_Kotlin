@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 12 y posteriores dibujan esta entrada con el splash del sistema. -->
+    <style name="Theme.Taller.Starting" parent="Theme.MyApplication">
+        <item name="android:windowBackground">@drawable/launch_screen</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>
