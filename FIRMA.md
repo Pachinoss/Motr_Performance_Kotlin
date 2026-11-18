@@ -2,6 +2,9 @@
 
 El certificado de la app utiliza el nombre GermaXStudio y el alias germaxstudio.
 El APK exportado es apptaller.apk, en la raíz del proyecto.
+La versión 1.1.1 (código 4) incluye el logo original también en los iconos
+cuadrados y redondos de todas las densidades, además del icono adaptativo
+y la pantalla de entrada.
 
 La clave privada y su configuración están en la carpeta signing, excluida de Git.
 Conserva una copia privada de esa carpeta: se necesita la misma clave para firmar
